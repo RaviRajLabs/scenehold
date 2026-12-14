@@ -1,767 +1,109 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#090d1a" />
-  <meta name="description"
-    content="Free, privacy-first Manifest V3 extension for YouTube desktop playback on Chrome and Edge. Mute ads, use available skip controls, and choose when playback pauses or resumes." />
-  <meta name="author" content="Ravi Raj" />
-  <meta name="googlebot" content="index, follow, max-image-preview:large" />
-  <meta property="og:title" content="SceneHold YouTube Ad Mute, Auto-Skip &amp; Smart Pause" />
-  <meta property="og:description"
-    content="A free YouTube playback extension for Chrome and Edge. Mute ads, activate available skip controls, and choose what happens when you switch tabs. No subscription required." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="SceneHold" />
-  <meta property="og:locale" content="en_IN" />
-  <meta property="og:url" content="https://ravirajlabs.github.io/scenehold/" />
-  <meta property="og:image"
-    content="https://ravirajlabs.github.io/scenehold/public/screenshots/scenehold-popup-1280x800.png" />
-  <meta property="og:image:width" content="1280" />
-  <meta property="og:image:height" content="800" />
-  <meta property="og:image:alt" content="SceneHold popup with Listening and Watching playback controls for YouTube." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SceneHold YouTube Ad Mute, Auto-Skip &amp; Smart Pause" />
-  <meta name="twitter:description"
-    content="Free playback controls for desktop YouTube: use available skip controls, mute ads, and choose what happens when you switch tabs." />
-  <meta name="twitter:image"
-    content="https://ravirajlabs.github.io/scenehold/public/screenshots/scenehold-popup-1280x800.png" />
-  <meta name="twitter:image:alt" content="SceneHold popup with Listening and Watching playback controls for YouTube." />
-  <link rel="canonical" href="https://ravirajlabs.github.io/scenehold/" />
-  <link rel="sitemap" type="application/xml" href="https://ravirajlabs.github.io/scenehold/sitemap.xml" />
-  <link rel="icon" href="./public/icons/scenehold-32.png" sizes="32x32" />
-  <title>SceneHold YouTube Ad Mute, Auto-Skip &amp; Smart Pause</title>
-  <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "SceneHold",
-        "url": "https://ravirajlabs.github.io/scenehold/",
-        "description": "A free, privacy-first Manifest V3 extension for YouTube desktop playback on Chrome and Edge, with ad muting, available skip controls, and customizable background playback."
-      }
-    </script>
-  <link rel="stylesheet" href="./styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SceneHold – YouTube Ad Muter, Auto Skip &amp; Smart Pause</title>
+<meta name="description" content="Mute YouTube ads, auto-skip when available, and pause or resume videos when switching tabs. Free, privacy-first playback controls for desktop Chrome.">
+<meta name="theme-color" content="#090d1a">
+<link rel="canonical" href="https://ravirajlabs.github.io/scenehold/">
+<link rel="icon" href="./public/icons/scenehold-32.png" sizes="32x32">
+<link rel="sitemap" type="application/xml" href="./sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SceneHold">
+<meta property="og:url" content="https://ravirajlabs.github.io/scenehold/">
+<meta property="og:title" content="SceneHold – YouTube Ad Muter, Auto Skip &amp; Smart Pause">
+<meta property="og:description" content="Mute YouTube ads, auto-skip when available, and pause or resume videos when switching tabs. Free, privacy-first playback controls for desktop Chrome.">
+<meta property="og:image" content="https://ravirajlabs.github.io/scenehold/public/brand/preview.png">
+<meta property="og:image:alt" content="SceneHold quick controls for YouTube playback">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ravirajlabs.github.io/scenehold/public/brand/preview.png">
+<meta name="twitter:title" content="SceneHold – YouTube Ad Muter, Auto Skip &amp; Smart Pause">
+<meta name="twitter:description" content="Mute YouTube ads, auto-skip when available, and pause or resume videos when switching tabs. Free, privacy-first playback controls for desktop Chrome.">
+<link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SceneHold","url":"https://ravirajlabs.github.io/scenehold/","image":"https://ravirajlabs.github.io/scenehold/public/brand/preview.png","applicationCategory":"BrowserApplication","operatingSystem":"Desktop","softwareRequirements":"Google Chrome","author":{"@type":"Person","name":"Ravi Raj"},"description":"Local playback controls for desktop YouTube, with optional ad muting, Auto Skip and configurable pause and resume."}
+</script>
+<script defer src="./site.js"></script>
+<link rel="preload" as="image" href="./public/screenshots/controls.webp" fetchpriority="high">
 </head>
-
 <body id="top">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <div class="container nav-row">
-      <a class="brand" href="#top" aria-label="SceneHold home">
-        <img src="./public/brand/scenehold-logo.svg" width="158" height="32" alt="SceneHold" />
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#how-it-works">How it works</a>
-        <a href="#features">Features</a>
-
-        <a href="#screenshots">Screenshots</a>
-        <a href="#impact">Impact</a>
-        <a href="#pro-waitlist">Pro waitlist</a>
-        <a href="#faq">FAQ</a>
-        <a href="#about">About</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#terms">Terms</a>
-        <a class="nav-support" href="#support">Support SceneHold</a>
-      </nav>
-      <a class="nav-support-top" href="#support" aria-label="Support SceneHold">
-        <span aria-hidden="true">☕</span> Support
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-haspopup="dialog"
-        aria-controls="mobile-drawer" aria-expanded="false" data-menu-open>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-    </div>
-    <dialog class="mobile-drawer" id="mobile-drawer" aria-labelledby="mobile-drawer-title">
-      <div class="mobile-drawer-header">
-        <div>
-          <p class="section-kicker">SceneHold</p>
-          <h2 id="mobile-drawer-title">Explore</h2>
-        </div>
-        <button class="mobile-drawer-close" type="button" aria-label="Close navigation menu" data-menu-close>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
-      </div>
-      <nav class="mobile-drawer-links" aria-label="Mobile navigation">
-        <a href="#how-it-works">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#screenshots">Screenshots</a>
-        <a href="#impact">Your impact</a>
-        <a href="#pro-waitlist">Pro waitlist</a>
-        <a href="#faq">FAQ</a>
-        <a href="#about">About SceneHold</a>
-        <a href="#privacy">Privacy policy</a>
-        <a href="#terms">Terms of service</a>
-        <a href="#refunds">Refund policy</a>
-        <a class="drawer-support" href="#support">Support SceneHold</a>
-      </nav>
-    </dialog>
-  </header>
-
-  <main id="main-content">
-    <section class="container thanks-banner" id="thanks" role="status" aria-live="polite">
-      <div>
-        <strong>Thank you for supporting SceneHold.</strong>
-        <p>Your kindness helps me keep the extension maintained and plan what comes next.</p>
-      </div>
-      <a href="#top">Back to top ↑</a>
-    </section>
-
-    <section class="container hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Privacy-first YouTube playback for Chrome
-          &amp; Edge</p>
-        <h1 id="hero-title">YouTube playback,<br /><span>on your terms.</span></h1>
-        <p>
-          SceneHold is a free Manifest V3 extension for desktop YouTube in Chrome
-          and Microsoft Edge. Mute ad breaks, use YouTube’s skip controls when
-          available, and choose what playback does when you switch tabs.
-        </p>
-        <div class="hero-actions">
-          <button class="button button-primary" type="button" disabled>
-            <svg class="chrome-store-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M12 12V2a10 10 0 0 1 8.66 5L12 12Z" fill="#ea4335" />
-              <path d="m12 12 8.66-5A10 10 0 0 1 3.34 17L12 12Z" fill="#34a853" />
-              <path d="m12 12-8.66 5A10 10 0 0 1 12 2v10Z" fill="#fbbc05" />
-              <circle cx="12" cy="12" r="4.1" fill="#4285f4" stroke="#f8fbff" stroke-width="0.8" />
-            </svg>
-            Coming soon to Chrome Web Store
-          </button>
-          <a class="button button-secondary" href="#features">Explore features <span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="install-note">Also works on Microsoft Edge <span aria-hidden="true">•</span> No account required</p>
-        <div class="hero-note" aria-label="SceneHold principles">
-          <span><b class="check" aria-hidden="true">✓</b> Core features are free</span>
-          <span><b class="check" aria-hidden="true">✓</b> No ads or remote analytics</span>
-          <span><b class="check" aria-hidden="true">✓</b> No subscriptions</span>
-        </div>
-      </div>
-
-      <aside class="hero-facts" aria-labelledby="hero-facts-title">
-        <div class="hero-facts-brand">
-          <img src="./public/icons/scenehold-128.png" alt="" width="56" height="56" />
-          <span><strong>SceneHold</strong><small>Playback, on your terms.</small></span>
-        </div>
-        <p class="section-kicker">MANIFEST V3 · DESKTOP YOUTUBE</p>
-        <h2 id="hero-facts-title">Controls for the moments that interrupt your watch.</h2>
-        <ul class="hero-facts-list">
-          <li><span>01</span>
-            <div><strong>Ad breaks</strong><small>Use available skip and close controls; optionally mute ads.</small>
-            </div>
-          </li>
-          <li><span>02</span>
-            <div><strong>Tab changes</strong><small>Continue, pause, or resume playback based on your settings.</small>
-            </div>
-          </li>
-          <li><span>03</span>
-            <div><strong>After an ad</strong><small>Continue, pause, or let Smart mode decide from local activity
-                signals.</small></div>
-          </li>
-        </ul>
-        <p class="hero-facts-note">Free to use. Preferences stay in your browser. No remote analytics.</p>
-      </aside>
-    </section>
-    <section class="trust-strip" aria-label="SceneHold at a glance">
-      <div class="container trust-grid">
-        <div class="trust-item"><span class="trust-icon" aria-hidden="true">◎</span> Settings stay in your browser</div>
-        <div class="trust-item"><span class="trust-icon" aria-hidden="true">◈</span> Playback choices you control</div>
-        <div class="trust-item"><span class="trust-icon" aria-hidden="true">♡</span> Free to use, support is optional
-        </div>
-      </div>
-    </section>
-    <section class="container section how-it-works" id="how-it-works" aria-labelledby="how-title">
-      <div class="section-heading" data-reveal>
-        <p class="section-kicker">Easy to get started</p>
-        <h2 id="how-title">Your playback, set up in three simple steps.</h2>
-        <p>Get the controls you want, then let SceneHold follow your preferences while you watch.</p>
-      </div>
-      <ol class="how-steps" data-reveal="secondary">
-        <li class="how-step">
-          <div class="how-step-top">
-            <span class="how-step-number">01</span>
-            <span class="how-step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </span>
-          </div>
-          <p class="how-step-label">Start here</p>
-          <h3>Add SceneHold</h3>
-          <p>Install SceneHold in Chrome or Edge and pin it to your toolbar. It&rsquo;s free, with no account required.
-          </p>
-        </li>
-        <li class="how-step">
-          <div class="how-step-top">
-            <span class="how-step-number">02</span>
-            <span class="how-step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M4 7h16M4 17h16M4 12h16" />
-                <circle cx="9" cy="7" r="2" />
-                <circle cx="15" cy="12" r="2" />
-                <circle cx="8" cy="17" r="2" />
-              </svg>
-            </span>
-          </div>
-          <p class="how-step-label">Make it yours</p>
-          <h3>Choose your settings</h3>
-          <p>Pick Listening or Watching mode, then set your preferences for ad breaks and background playback. Change
-            them anytime.</p>
-        </li>
-        <li class="how-step">
-          <div class="how-step-top">
-            <span class="how-step-number">03</span>
-            <span class="how-step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="m9 6 9 6-9 6z" />
-                <path d="M5 5v14" />
-              </svg>
-            </span>
-          </div>
-          <p class="how-step-label">Back to your video</p>
-          <h3>Enjoy your flow</h3>
-          <p>SceneHold follows your choices on desktop YouTube, using available skip or close controls and your playback
-            settings.</p>
-        </li>
-      </ol>
-    </section>
-
-
-
-    <section class="container section" id="features" aria-labelledby="features-title">
-      <div class="section-heading" data-reveal>
-        <p class="section-kicker">Playback, made personal</p>
-        <h2 id="features-title">YouTube ad controls and background playback for Chrome and Edge.</h2>
-        <p>
-          Set up YouTube ad muting, available skip controls, and background playback for the way you watch on desktop.
-        </p>
-      </div>
-      <div class="feature-grid" data-reveal="secondary">
-        <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 5h14v14H5z" />
-              <path d="M9 9v6M15 9v6" />
-            </svg>
-          </span>
-          <h3>Listening and Watching modes</h3>
-          <p>Listening mode keeps playback going in the background. Watching mode follows your background playback
-            preference.</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 12a8 8 0 1 0 2.2-5.5" />
-              <path d="M4 5v4h4" />
-              <path d="M12 8v4l2.5 1.5" />
-            </svg>
-          </span>
-          <h3>Background playback choices</h3>
-          <p>In Watching mode, choose to continue playback, pause when the tab is inactive, or pause and resume when you
-            return.</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 6h16M7 6v12M17 6v12M4 18h16" />
-              <path d="m10 10 4 2-4 2z" />
-            </svg>
-          </span>
-          <h3>YouTube ad skip controls</h3>
-          <p>SceneHold activates YouTube’s skip or close control when one becomes available. Ads without a compatible
-            control continue normally.</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M11 5 6 9H3v6h3l5 4z" />
-              <path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" />
-            </svg>
-          </span>
-          <h3>YouTube ad muting</h3>
-          <p>Optionally mute supported ad breaks and restore audio when the main video resumes, while respecting manual
-            audio changes you make.</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 7h16M4 12h10M4 17h16" />
-              <circle cx="17" cy="12" r="2" />
-              <circle cx="9" cy="7" r="2" />
-            </svg>
-          </span>
-          <h3>Post-ad actions and Smart mode</h3>
-          <p>Choose Continue, Pause, or Smart. Smart continues when recent activity suggests you are present, pauses
-            when the tab is hidden, and takes no action when your status is unclear.</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" />
-              <path d="m8.5 12 2.2 2.2 4.8-4.8" />
-            </svg>
-          </span>
-          <h3>Quick controls and toolbar status</h3>
-          <p>Enable or disable SceneHold and switch modes in the popup. The toolbar icon shows whether SceneHold is
-            active on YouTube.</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 12a8 8 0 1 0 2.3-5.7" />
-              <path d="M4 4v4h4" />
-              <path d="M12 8v4l3 2" />
-            </svg>
-          </span>
-          <h3>Resume only SceneHold pauses</h3>
-          <p>Optionally resume a post-ad pause when you return to the tab. Pauses you made yourself stay paused.</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 4h14v16H5z" />
-              <path d="M8 8h8M8 12h5M8 16h8" />
-            </svg>
-          </span>
-          <h3>Local playback impact dashboard</h3>
-          <p>See cumulative ad skips, muted ad breaks, dismissed overlays, SceneHold pauses, and estimated time saved.
-            At 10 actions, a one-time support card and toolbar badge appear; counting continues afterward.</p>
-        </article>
-      </div>
-      <p class="feature-caveat" data-reveal="tertiary">
-        <strong>About ad skipping:</strong> SceneHold uses YouTube’s own skip or close control when it appears.
-        It cannot skip ad formats without a compatible control, and YouTube interface changes may affect compatibility.
-      </p>
-    </section>
-
-
-
-    <section class="container section product-screenshots" id="screenshots" aria-labelledby="screenshots-title">
-      <div class="section-heading" data-reveal>
-        <p class="section-kicker">A closer look</p>
-        <h2 id="screenshots-title">Simple controls. Playback your way.</h2>
-        <p>Explore the controls one screen at a time.</p>
-      </div>
-      <div class="product-gallery" data-screenshot-gallery data-reveal="secondary">
-        <div class="product-gallery-rail" role="tablist" aria-label="SceneHold screens">
-          <button class="product-gallery-tab is-active" id="screenshot-tab-popup" type="button" role="tab"
-            aria-selected="true" aria-controls="screenshot-panel-popup" tabindex="0" data-screenshot-tab="popup">
-            <span class="product-gallery-tab-number">01</span>
-            <span><strong>Quick controls</strong><small>Check status and switch playback modes.</small></span>
-          </button>
-          <button class="product-gallery-tab" id="screenshot-tab-ads" type="button" role="tab" aria-selected="false"
-            aria-controls="screenshot-panel-ads" tabindex="-1" data-screenshot-tab="ads">
-            <span class="product-gallery-tab-number">02</span>
-            <span><strong>Ad break controls</strong><small>Choose post-ad actions, skip, and mute.</small></span>
-          </button>
-          <button class="product-gallery-tab" id="screenshot-tab-background" type="button" role="tab"
-            aria-selected="false" aria-controls="screenshot-panel-background" tabindex="-1"
-            data-screenshot-tab="background">
-            <span class="product-gallery-tab-number">03</span>
-            <span><strong>Background playback</strong><small>Set what happens when you switch tabs.</small></span>
-          </button>
-        </div>
-        <figure class="product-shot is-active" id="screenshot-panel-popup" role="tabpanel"
-          aria-labelledby="screenshot-tab-popup" tabindex="0" data-screenshot-panel="popup">
-          <img src="./public/screenshots/scenehold-popup-1280x800.png" width="1280" height="800"
-            alt="SceneHold popup showing active status, Quick controls, the enable switch, and Listening or Watching playback modes."
-            loading="lazy" decoding="async" />
-        </figure>
-        <figure class="product-shot" id="screenshot-panel-ads" role="tabpanel" aria-labelledby="screenshot-tab-ads"
-          tabindex="0" data-screenshot-panel="ads" hidden>
-          <img src="./public/screenshots/scenehold-settings-1280x800.png" width="1280" height="800"
-            alt="SceneHold settings page showing post-ad actions, ad skipping, and optional muting controls."
-            loading="lazy" decoding="async" />
-        </figure>
-        <figure class="product-shot" id="screenshot-panel-background" role="tabpanel"
-          aria-labelledby="screenshot-tab-background" tabindex="0" data-screenshot-panel="background" hidden>
-          <img src="./public/screenshots/scenehold-background-playback-1280x800.png" width="1280" height="800"
-            alt="SceneHold background playback setting with a control for what happens when the YouTube tab becomes inactive."
-            loading="lazy" decoding="async" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="container section impact-section" id="impact" aria-labelledby="impact-title">
-      <div class="section-heading" data-reveal>
-        <p class="section-kicker">Your impact</p>
-        <h2 id="impact-title">See what SceneHold handles for you.</h2>
-        <p>
-          The local dashboard tracks ad skips, muted breaks, dismissed overlays,
-          playback pauses, and estimated time saved all on your device.
-        </p>
-      </div>
-      <figure class="impact-preview" data-reveal="secondary">
-        <img src="./public/screenshots/scenehold-impact-dashboard-1280x800.png" width="1280" height="800"
-          alt="SceneHold's local impact dashboard with totals for ad skips, estimated time saved, muted ad breaks, overlays dismissed, and playback pauses."
-          loading="lazy" decoding="async" />
-        <figcaption class="impact-preview-caption">
-          <strong>Private impact dashboard</strong>
-          <span>Preview from one device. Your activity stays in your browser.</span>
-        </figcaption>
-      </figure>
-    </section>
-
-    <section class="container pro-waitlist-section" id="pro-waitlist" aria-labelledby="pro-waitlist-title">
-      <div class="pro-waitlist-card" data-reveal>
-        <div class="pro-waitlist-copy">
-          <p class="section-kicker">SceneHold Pro · in development</p>
-          <h2 id="pro-waitlist-title">More control is on the way.</h2>
-          <p class="pro-waitlist-description">
-            Join the optional email waitlist to hear when SceneHold Pro is ready. Your current SceneHold features will
-            remain free.
-          </p>
-          <div class="pro-ideas" aria-label="SceneHold Pro ideas being explored">
-            <span class="pro-ideas-label">Ideas we&rsquo;re exploring</span>
-            <span class="pro-idea-chip">Per-channel rules</span>
-            <span class="pro-idea-chip">Custom resume delays</span>
-            <span class="pro-idea-chip">More streaming platforms</span>
-          </div>
-        </div>
-        <aside class="pro-waitlist-panel" aria-label="Join the SceneHold Pro waitlist">
-          <span class="pro-mail-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
-              <path d="m4.5 7 7.5 5.5L19.5 7" />
-            </svg>
-          </span>
-          <p class="pro-panel-kicker">Get the launch update</p>
-          <h3>Be first to know.</h3>
-          <p class="pro-panel-copy">A short signup for Pro news. No payment or commitment.</p>
-          <a class="button button-primary pro-waitlist-button" href="https://forms.gle/jp2t4CqQLJDTnqk6A"
-            target="_blank" rel="noopener noreferrer">
-            Join the Pro waitlist <span aria-hidden="true">&rarr;</span>
-          </a>
-          <p class="pro-panel-note">Opens Google Forms in a new tab.</p>
-          <a class="pro-privacy-link" href="#privacy">How your email is handled</a>
-        </aside>
-      </div>
-    </section>
-
-    <section class="container section" id="faq" aria-labelledby="faq-title">
-      <div class="section-heading">
-        <p class="section-kicker">Common questions</p>
-        <h2 id="faq-title">YouTube playback extension FAQ</h2>
-        <p>Learn what SceneHold can do, how its controls work, and what it supports today.</p>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>Does SceneHold skip every YouTube ad?</summary>
-          <p>No. SceneHold activates YouTube’s skip or close control when YouTube provides one. It does not remove or
-            block ads, and ads without a compatible control play normally. You can also choose to mute supported ad
-            breaks.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can SceneHold keep YouTube playing in the background?</summary>
-          <p>Listening mode keeps playback going when you switch tabs. In Watching mode, choose to continue playback,
-            pause while the tab is inactive, or pause and resume when you return. Playback still depends on YouTube and
-            your browser being able to play the video.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How does Smart mode decide whether to pause after an ad?</summary>
-          <p>In Watching mode, Smart continues when the YouTube tab is visible and you have interacted with the page in
-            the last 60 seconds. It pauses when the tab is hidden. If the tab is visible but your presence is unclear,
-            it takes no action. Listening mode always continues playback.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Is SceneHold free, and does the extension collect data?</summary>
-          <p>SceneHold’s current features are free, and support is optional. Extension preferences and impact stats stay
-            in your browser; playback data is not sent to a server. The separate Pro waitlist uses the information you
-            submit through Google Forms for launch updates. See the <a href="#privacy">Privacy Policy</a>.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How do I install and set up SceneHold?</summary>
-          <p>The Chrome Web Store release is coming soon. Once available, install and pin SceneHold, then open its
-            toolbar popup to enable it and choose Listening or Watching mode. You can adjust ad and background playback
-            settings at any time.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Does SceneHold work with Netflix, Prime Video, or JioHotstar?</summary>
-          <p>Not currently. SceneHold supports desktop YouTube in Chrome and Microsoft Edge. Support for other streaming
-            platforms is something the developer hopes to explore in the future.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Does SceneHold work with YouTube Music, mobile YouTube, or embedded videos?</summary>
-          <p>No. SceneHold currently supports desktop YouTube at youtube.com in Chrome and Microsoft Edge. YouTube
-            Music, mobile YouTube, embedded players, and other video platforms are not supported.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="story-section" id="about" aria-labelledby="about-title">
-      <div class="container section story-grid">
-        <div class="story-quote">
-          <blockquote>“I wanted playback to follow my day, not interrupt it.”</blockquote>
-          <p>Why I started building SceneHold</p>
-        </div>
-        <div class="story-copy">
-          <p class="section-kicker">Built on evenings and weekends</p>
-          <h2 id="about-title">Independent Software. Built for Everyday Focus.</h2>
-          <p>
-            I’m <strong>Ravi Raj</strong>, a software developer from India.
-            I created SceneHold to solve a daily frustration: loud ad breaks
-            hijacking my volume, breaking my concentration, or causing me to
-            miss a scene the moment I switch tabs.
-          </p>
-          <p>
-            SceneHold is independently engineered and maintained with zero
-            ads, zero remote analytics, and no bloated subscriptions. Core
-            playback features are free. If SceneHold keeps YouTube on your
-            terms, a voluntary contribution helps fund ongoing compatibility
-            updates and future platform support.
-          </p>
-          <p>
-            <strong>Privacy note:</strong> Local impact stats are enabled by
-            default to power the dashboard and milestone. They store
-            aggregate action counts and estimated time saved on your device,
-            are never transmitted, and can be disabled in Settings.
-          </p>
-          <div class="roadmap">
-            <span class="roadmap-mark" aria-hidden="true">↗</span>
-            <p>
-              <strong>What I hope to explore next</strong>
-              Expanding playback controls to Prime Video, JioHotstar, Netflix,
-              and other streaming platforms. These services are not supported yet.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container support-section" id="support" aria-labelledby="support-title">
-      <div class="support-card">
-        <div>
-          <p class="section-kicker">Independent development</p>
-          <h2 id="support-title">Help keep SceneHold growing.</h2>
-          <p class="support-copy">
-            SceneHold is free, and support is completely optional. Contribute
-            whatever feels right, even the price of a coffee, to help me keep
-            YouTube playback controls maintained and explore future platform
-            support. Support does not unlock features or create a subscription.
-          </p>
-        </div>
-        <div class="support-action">
-          <a class="button button-primary" href="https://dodo.pe/scenehold" target="_blank" rel="noopener noreferrer">☕
-            Support SceneHold</a>
-          <p>Optional one-time support. Checkout is handled by Dodo Payments.</p>
-          <a class="support-email" href="mailto:iamraviraj0804@gmail.com?subject=SceneHold%20support">Contact me by
-            email</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="policy-section section" aria-labelledby="policies-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-kicker">Clear, simple policies</p>
-          <h2 id="policies-title">Privacy, terms, and support.</h2>
-          <p>
-            SceneHold is designed to work locally in your browser. The
-            policies below explain what the extension reads, what stays on
-            your device, and how optional support works.
-          </p>
-        </div>
-        <div class="policy-stack">
-          <section class="policy-card" id="privacy" aria-labelledby="privacy-title">
-            <h2 id="privacy-title">Privacy Policy</h2>
-            <p class="policy-date">Last updated: November 24, 2026</p>
-
-            <h3>What SceneHold accesses</h3>
-            <p>
-              SceneHold runs on desktop YouTube pages. To provide its
-              playback controls, it checks the YouTube player and ad
-              interface, the active tab, and whether the tab is visible.
-              Smart playback decisions can also use recent interaction
-              signals while the page is open. These signals are processed
-              locally in your browser.
-            </p>
-
-            <h3>What is stored</h3>
-            <p>
-              Your preferences, such as Listening or Watching mode, ad
-              controls, and background playback behavior, are stored in
-              your browser’s local extension storage (<code>chrome.storage.local</code>) on your device.
-              Recent activity used for Smart decisions is held in page
-              memory and is not saved as a history.
-            </p>
-
-            <h3>Local impact dashboard</h3>
-            <p>
-              When enabled, SceneHold keeps cumulative counts of confirmed ad
-              skips, muted ad breaks, dismissed overlays, and playback pauses
-              it makes. It estimates time saved from ad time remaining when
-              YouTube exposes that timing; the estimate may be unavailable
-              for some ads. At 10 actions, the popup shows a one-time
-              dismissible support card and the toolbar displays a small
-              badge. Counting continues afterward. These stats contain no
-              YouTube URLs, video identifiers, timestamps, or browsing
-              history. They stay in your browser and are never sent to the
-              developer or an analytics server. Tracking is enabled by
-              default; turning it off deletes the stats.
-            </p>
-
-            <h3>What is not collected or sent by SceneHold</h3>
-            <p>
-              SceneHold does not send your YouTube URLs, video or ad
-              information, browsing history, settings, or activity signals
-              to the developer or to an analytics server. The extension has
-              no account system, remote analytics, advertising, or telemetry.
-              It does not include a SceneHold-operated backend.
-            </p>
-
-            <h3>Optional SceneHold Pro waitlist</h3>
-            <p>
-              If you choose to join the optional Pro waitlist, Google Forms processes the information you submit,
-              including your email address. I use it to manage the waitlist and send updates about SceneHold Pro’s
-              availability. This is separate from the extension; your YouTube activity, settings, and impact stats are
-              not included with your signup. To request removal from the waitlist, contact
-              <a href="mailto:iamraviraj0804@gmail.com?subject=Remove%20me%20from%20the%20SceneHold%20Pro%20waitlist">me
-                by email</a>.
-              Google’s handling of form data is described in its
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy
-                Policy</a>.
-            </p>
-
-            <h3>Email and optional payments</h3>
-            <p>
-              If you email me, your message and the details you choose to
-              include are handled by your email provider and used to reply
-              to you. If you choose to use the Dodo Payments checkout linked
-              above, Dodo handles checkout and payment information
-              under its own policies as Merchant of Record. SceneHold does
-              not collect payment card details. See
-              <a href="https://dodopayments.com/privacy-policy.html" target="_blank" rel="noopener noreferrer">Dodo
-                Payments’ Privacy Policy</a>.
-            </p>
-
-            <h3>Third-party services</h3>
-            <p>
-              SceneHold works with YouTube in your browser and links to
-              third-party services such as Google Forms and Dodo Payments. Those services
-              operate under their own terms and privacy policies. GitHub
-              Pages hosts this site and may process technical request data
-              under GitHub’s policies. SceneHold is an independent project
-              and is not affiliated with or endorsed by Google or YouTube.
-            </p>
-
-            <p class="policy-note">
-              SceneHold uses information handled by the extension only to
-              provide its user-facing playback controls. It does not use
-              that information for advertising, profiling, or unrelated
-              purposes, in line with the Chrome Web Store User Data Policy,
-              including its Limited Use requirements.
-            </p>
-
-            <h3>Contact</h3>
-            <p>
-              For privacy questions, contact
-              <a href="mailto:iamraviraj0804@gmail.com">iamraviraj0804@gmail.com</a>.
-            </p>
-          </section>
-
-          <section class="policy-card" id="terms" aria-labelledby="terms-title">
-            <h2 id="terms-title">Terms of Service</h2>
-            <p class="policy-date">Last updated: November 23, 2026</p>
-
-            <h3>Free use and optional support</h3>
-            <p>
-              SceneHold’s current core features are free to use. You do not
-              have to pay to install or use the extension. Any support
-              payment offered in the future is voluntary, one-time, and does
-              not unlock features or create a subscription.
-            </p>
-
-            <h3>Availability and third-party platforms</h3>
-            <p>
-              SceneHold is currently intended for desktop YouTube in Chrome and Microsoft Edge.
-              SceneHold activates skip controls that YouTube provides; ads
-              without a skip control cannot be skipped. YouTube may change
-              its player or interface, which can affect compatibility. You
-              remain responsible for your use of YouTube and for following
-              applicable terms and laws.
-            </p>
-
-            <h3>Changes and availability</h3>
-            <p>
-              I may update, change, or discontinue features to maintain the
-              extension. SceneHold is provided on an “as available” basis to
-              the extent allowed by law. Nothing in these terms limits
-              consumer rights that cannot legally be excluded.
-            </p>
-
-            <h3>Contact</h3>
-            <p>
-              Questions about these terms:
-              <a href="mailto:iamraviraj0804@gmail.com">iamraviraj0804@gmail.com</a>.
-            </p>
-          </section>
-
-          <section class="policy-card" id="refunds" aria-labelledby="refunds-title">
-            <h2 id="refunds-title">Refund Policy</h2>
-            <p class="policy-date">Last updated: November 22, 2026</p>
-
-            <p>
-              SceneHold is free. Any tip or support payment is
-              voluntary and does not purchase an extension feature,
-              subscription, or other paid entitlement. Support payments are
-              one-time and do not create recurring billing.
-            </p>
-            <p>
-              If a support payment is accidentally duplicated, unauthorized,
-              or made in error, contact
-              Dodo Payments using the receipt or checkout support details.
-              You can also email
-              <a href="mailto:iamraviraj0804@gmail.com">iamraviraj0804@gmail.com</a>
-              with the transaction reference so I can help route the request.
-              Refund requests are handled through Dodo Payments and are
-              subject to its checkout terms and applicable consumer law.
-            </p>
-            <p class="policy-note">
-              SceneHold does not offer recurring billing. If that changes in
-              the future, this page will be updated before any new payment
-              option is offered.
-            </p>
-          </section>
-
-          <section class="policy-card" aria-labelledby="support-policy-title">
-            <h2 id="support-policy-title">Support and Contact</h2>
-            <p class="policy-date">Developer: Ravi Raj · India</p>
-            <p>
-              For help with SceneHold, privacy requests, policy questions, or
-              payment support, email
-              <a href="mailto:iamraviraj0804@gmail.com">iamraviraj0804@gmail.com</a>.
-              Please avoid sending passwords or full payment card details by email.
-            </p>
-          </section>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <div class="footer-brand">
-        <a href="#top" aria-label="SceneHold home">
-          <img src="./public/brand/scenehold-logo.svg" width="132" height="27" alt="SceneHold" />
-        </a>
-        <p>Playback, on your terms. Built independently in India.</p>
-      </div>
-      <nav class="footer-links" aria-label="Policy and contact links">
-        <a href="#features">Features</a>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#terms">Terms of Service</a>
-        <a href="#refunds">Refund Policy</a>
-        <a href="mailto:iamraviraj0804@gmail.com">Contact</a>
-        <a href="https://github.com/RaviRajLabs/scenehold" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav>
-    </div>
-  </footer>
-  <script src="./mobile-menu.js" defer></script>
-  <script src="./screenshot-gallery.js" defer></script>
-  <script src="./scroll-reveal.js" defer></script>
-</body>
-
-</html>
+<a class="skip" href="#main-content">Skip to content</a>
+<header><div class="wrap bar">
+<a href="#top" aria-label="SceneHold home"><img src="./public/brand/scenehold-logo.svg" width="158" height="32" alt="SceneHold"></a>
+<button aria-label="Navigation menu" aria-expanded="false" aria-controls="nav" id="menu" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<nav id="nav" aria-label="Main"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#trust">Privacy</a><a href="#faq">FAQ</a></nav>
+<a class="button primary" data-release href="mailto:iamraviraj0804@gmail.com?subject=SceneHold%20free%20launch%20notification&body=Please%20notify%20me%20when%20SceneHold%20launches%20on%20Chrome.%20Free%20launch%20only."><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4"/></svg><span>Notify me at launch</span></a></div></header>
+<main id="main-content">
+<a class="legacy wrap" href="./privacy.html" id="privacy">Read the privacy policy →</a><a class="legacy wrap" href="./terms.html" id="terms">Read the terms policy →</a><a class="legacy wrap" href="./refunds.html" id="refunds">Read the refunds policy →</a>
+<aside class="legacy wrap" id="thanks"><strong>Thank you for supporting SceneHold.</strong> Your kindness helps me keep the extension maintained and plan what comes next. <a href="#top">Back to top ↑</a></aside>
+<section class="hero"><div class="wrap split">
+<div><p class="label sound">Your smart playback companion</p>
+<h1>YouTube playback,<br> <span>on your terms.</span></h1>
+<p class="intro">Mute noisy ads, skip when available, and choose when YouTube pauses or resumes as you switch tabs.</p>
+<div class="actions"><a class="button primary" data-release href="mailto:iamraviraj0804@gmail.com?subject=SceneHold%20free%20launch%20notification&body=Please%20notify%20me%20when%20SceneHold%20launches%20on%20Chrome.%20Free%20launch%20only."><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4"/></svg><span>Notify me at launch</span></a><a class="button secondary" href="#screenshots"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></svg>See how it works</a></div>
+<p class="status" data-status>Coming to desktop Chrome · Request a launch email</p>
+<ul class="checks"><li>Free core features</li><li>No account required</li><li>Privacy-first</li></ul></div>
+<div class="stage"><img fetchpriority="high" src="./public/screenshots/controls.webp" alt="SceneHold’s YouTube quick controls with the extension enabled and Watching selected" width="455" height="586"></div>
+</div></section>
+<section class="band"><div class="wrap problems"><h2>Sound familiar?</h2>
+<p><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></svg>An ad breaks your focus.</p><p><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h13v4H8v9H3zM8 9h13v11H8z"/></svg>You switch tabs and miss a step.</p><p><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l11 7-11 7zM19 5v14"/></svg>You reach for Skip. Again.</p><p><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9v6m6-6v6"/></svg>Your show starts again while you’re away.</p>
+</div></section>
+<section class="wrap block" id="modes">
+<p class="label">Playback modes</p><h2>Two ways to enjoy YouTube. One extension.</h2>
+<div class="modes">
+<article><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h5v8H5q-2 0-2-2zM21 13h-5v8h3q2 0 2-2z"/></svg> Listening mode</h3><strong>Keep listening. Keep doing your thing.</strong><p>Leave a playlist or podcast running while you work. Listening keeps playback going across tabs and after ads. Turn on ad muting and let Auto Skip handle available skips.</p><img loading="lazy" src="./public/screenshots/listening.webp" width="336" height="190" alt="Quick controls with Listening selected"></article><article><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v14H2zM8 22h8M10 8l5 3-5 3z"/></svg> Watching mode</h3><strong>Don’t miss the moments that matter.</strong><p>Follow a tutorial at your pace. Choose to pause when you switch tabs and resume on return, or let Smart pause after ads while you’re away. Your own pauses stay put.</p><img loading="lazy" src="./public/screenshots/watching.webp" width="336" height="190" alt="Quick controls with Watching selected"></article>
+</div></section>
+<section class="band" id="screenshots"><div class="wrap block">
+<p class="label">Illustrated walkthroughs</p><h2>See SceneHold in action.</h2>
+<div class="walk"><details name="walk" open><summary><span>01</span>Quiet an ad break</summary><p><strong>Enable ad muting and Auto Skip</strong>A video ad starts. SceneHold mutes it, uses Skip if available and restores the sound it muted when the ad ends.</p><figure><a href="./public/screenshots/ads.webp"><img loading="lazy" src="./public/screenshots/ads.webp" width="760" height="424" alt="Ad muting and Auto Skip enabled — open full size"></a><figcaption>Settings screenshot · Select to enlarge</figcaption></figure></details><details name="walk" ><summary><span>02</span>Switch tabs and return</summary><p><strong>Watching · Pause and resume</strong>Leave a playing video to check another tab. SceneHold pauses it and picks up when you come back.</p><figure><a href="./public/screenshots/tabs.webp"><img loading="lazy" src="./public/screenshots/tabs.webp" width="760" height="217" alt="Pause, then resume when I return selected — open full size"></a><figcaption>Settings screenshot · Select to enlarge</figcaption></figure></details><details name="walk" ><summary><span>03</span>Step away during an ad</summary><p><strong>Watching · Continue in background · Smart after ads</strong>Switch tabs during the ad. Once the main video returns, Smart pauses it in the hidden tab. Enable post-ad resume to continue when you return.</p><figure><a href="./public/screenshots/smart.webp"><img loading="lazy" src="./public/screenshots/smart.webp" width="760" height="424" alt="Smart after ads and resume on return enabled — open full size"></a><figcaption>Settings screenshot · Select to enlarge</figcaption></figure></details></div>
+</div></section>
+<section class="wrap block" id="features"><p class="label">Features</p><h2>Less interruption. More control.</h2>
+<div class="features"><article><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></svg><h3>Silence noisy ads</h3><p>Turn on video ad muting. When the ad ends, SceneHold restores the sound it muted.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l11 7-11 7zM19 5v14"/></svg><h3>Skip without clicking</h3><p>Use YouTube’s Skip button automatically and dismiss supported overlays. Unskippable ads still play.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h13v4H8v9H3zM8 9h13v11H8z"/></svg><h3>Switch tabs freely</h3><p>Keep playing, pause on leaving, or pause and resume on return in Watching mode.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9v6m6-6v6"/></svg><h3>Choose what happens next</h3><p>After an ad, continue, pause or let Smart check whether your tab is visible.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z"/></svg><h3>Keep your place</h3><p>Resume SceneHold pauses on return if you choose. Videos you paused yourself stay paused.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M8 4h4v6H8zM12 14h4v6h-4z"/></svg><h3>Change modes in a click</h3><p>Open SceneHold from your browser toolbar to switch modes or turn automation off.</p></article></div>
+</section>
+<section class="band" id="how-it-works"><div class="wrap block"><p class="label">How it works</p><h2>Set it once. Enjoy YouTube your way.</h2>
+<ol><li><h3>Install SceneHold</h3><p data-install>Once it launches, add SceneHold to desktop Chrome and pin it to your toolbar.</p></li>
+<li><h3>Make it yours</h3><p>Pick Listening or Watching. Auto Skip starts on. Ad muting and automatic pauses are yours to enable.</p></li>
+<li><h3>Press play</h3><p>Open a video on YouTube. SceneHold handles the playback actions you chose.</p></li></ol>
+</div></section>
+<section class="wrap block split day"><h2>Built for the way you spend your day.</h2><div>
+<p><strong>Deep work</strong> Code to a playlist or catch a podcast between meetings with quieter ad breaks.</p>
+<p><strong>Study time</strong> Switch from a tutorial to your notes and pick up where you left off.</p>
+<p><strong>Downtime</strong> Watch a show, answer a message or step away during an ad without hunting for the pause button.</p></div></section>
+<section class="wrap block split" id="impact"><div><p class="label">Your impact dashboard</p><h2>Small interruptions add up.</h2><p>See ads skipped, ad breaks muted, overlays dismissed and playback pauses in your browser.</p><p>Time saved is an estimate based on remaining ad time when YouTube makes it available.</p></div>
+<figure><a href="./public/screenshots/impact.webp"><img loading="lazy" src="./public/screenshots/impact.webp" width="982" height="523" alt="Impact tracking settings and dashboard with sample counts and estimated time saved. Open full size."></a><figcaption>Sample data · Select to enlarge</figcaption></figure></section>
+<section class="band" id="trust"><div class="wrap block split"><div><p class="label"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg> Privacy</p><h2>Your playback.<br>Your business.</h2>
+<p>No account required. No remote playback analytics. Your preferences and impact stats stay in this browser.</p><a href="./privacy.html">Read the privacy policy →</a></div>
+<div><h3>What the extension can see</h3><p>SceneHold uses tab access to check the active page, YouTube access to control the player and storage to remember settings. Impact tracking is on by default. Turn it off to delete your stats.</p>
+<h3>What’s separate</h3><p>GitHub Pages hosts this site. Email requests, the optional Google Forms Pro list and Dodo Payments use separate services with their own privacy practices.</p></div></div></section>
+<section class="wrap block" id="faq"><div><p class="label">FAQ</p><h2>Common questions</h2></div><div><details><summary>What is SceneHold?</summary><p>A browser extension for desktop YouTube. It handles ad controls, tab changes and what happens when your video returns after an ad.</p></details>
+<details><summary>Is SceneHold free?</summary><p>Yes. The core playback controls are free. You don’t need an account, a contribution or a Pro signup.</p></details>
+<details><summary>Is it an ad blocker?</summary><p>No. Ads still play. SceneHold can mute video ads, use available Skip buttons and dismiss supported overlays.</p></details>
+<details><summary>Can it skip every YouTube ad?</summary><p>No. Auto Skip is on by default and needs a skip control from YouTube. Changes to the player can affect detection.</p></details>
+<details><summary>What happens during an unskippable ad?</summary><p>The ad plays to the end. Turn on ad muting in Settings to quiet detected video ads. SceneHold respects an existing mute and manual audio changes it detects.</p></details>
+<details><summary>How do Listening and Watching differ?</summary><p>Listening keeps playback going across tab changes and ad breaks. Watching lets you choose when to pause. Both modes share your ad controls.</p></details>
+<details><summary>Can it pause and resume when I switch tabs?</summary><p>Yes. In Watching mode, choose pause and resume in background playback settings. You can also choose pause only or keep playing. Playback depends on YouTube and your browser.</p></details>
+<details><summary>How does Smart decide after an ad?</summary><p>In Watching mode, Smart pauses once the main video resumes in a hidden tab. With a visible tab and activity on the page in the last 60 seconds, it continues. If presence is unclear, it takes no action. Returning after a Smart pause resumes playback only if you enabled that option.</p></details>
+<details><summary>What if I pause the video myself?</summary><p>SceneHold only automatically resumes pauses it made. A manual pause stays yours to undo.</p></details>
+<details><summary>Does SceneHold collect browsing history?</summary><p>No. It checks the active tab and player locally. It doesn’t save a history of pages or videos or send playback activity to Ravi Raj.</p></details>
+<details><summary>Where are preferences and statistics stored?</summary><p>In local extension storage in this browser. Impact tracking starts on. Turning it off in Settings deletes your counts and time estimates.</p></details>
+<details><summary>Which browsers are supported?</summary><p>SceneHold is built for desktop Chrome at www.youtube.com. Microsoft Edge is also an intended desktop browser, but a separate Edge release hasn’t been verified.</p></details>
+<details><summary>Does it work on mobile?</summary><p>No. Mobile browsers and the YouTube app are outside the supported desktop experience.</p></details>
+<details><summary>What about other streaming services?</summary><p>Only the main desktop YouTube site is supported. YouTube Music, embedded players, Netflix, Prime Video and JioHotstar are outside that scope.</p></details>
+<details><summary>How do I set up or troubleshoot SceneHold?</summary><p>Once installed, pin SceneHold and choose a mode in the toolbar. If controls stop working, reload YouTube, check that SceneHold is enabled and confirm your ad and background settings.</p></details>
+<details><summary>How can I report a problem?</summary><p><a href="mailto:iamraviraj0804@gmail.com?subject=SceneHold%20support">Email Ravi</a> with your browser version, settings and what happened. Leave out sensitive information. <a href="./support.html">Support and contact</a></p></details>
+<details><summary>How can I support development?</summary><p>Send <a href="mailto:iamraviraj0804@gmail.com?subject=SceneHold%20feedback">feedback</a> or make an <a href="#support">optional contribution</a>.</p></details></div></section>
+<section class="wrap block split" id="about"><div><p class="label">Meet the developer</p><h2>Hi, I’m Ravi Raj.</h2></div><div><p>I’m a software developer from India. I built SceneHold because loud ads broke my concentration and switching tabs meant missing part of a video.</p><p>I want you to choose what your player does. That’s why I keep the controls local and explain what the extension can see and where it has limits.</p></div></section>
+<section class="final"><div class="wrap block"><h2>Your videos. Your attention. Your rules.</h2><p>Less interruption. More control. Make YouTube work the way you want it to.</p><a class="button primary" data-release href="mailto:iamraviraj0804@gmail.com?subject=SceneHold%20free%20launch%20notification&body=Please%20notify%20me%20when%20SceneHold%20launches%20on%20Chrome.%20Free%20launch%20only."><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4"/></svg><span>Notify me at launch</span></a><p class="status" data-status>Coming to desktop Chrome · Request a launch email</p></div></section>
+<section class="wrap block split" id="support"><div><h2>Help keep SceneHold independent.</h2><p>Contributions help me maintain SceneHold. One-time support through Dodo Payments is voluntary and unlocks no features. Core playback controls are free.</p><a href="https://dodo.pe/scenehold" target="_blank" rel="noopener noreferrer">Support SceneHold ↗</a></div>
+<div id="pro-waitlist"><h3>Interested in SceneHold Pro?</h3><p>The optional Pro waitlist is separate from free launch updates. Google Forms handles your signup.</p><a href="https://forms.gle/jp2t4CqQLJDTnqk6A" target="_blank" rel="noopener noreferrer">Join the Pro waitlist ↗</a> · <a href="./privacy.html">Email privacy</a></div></section>
+</main>
+<dialog aria-labelledby="notify-title"><form method="dialog"><button aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button></form><p class="label">Free Chrome launch</p><h2 id="notify-title">Notify me at launch</h2><p>Send Ravi a request from your email app to receive a launch update. This is separate from the Pro waitlist.</p><a class="button primary" id="email" href="mailto:iamraviraj0804@gmail.com?subject=SceneHold%20free%20launch%20notification&body=Please%20notify%20me%20when%20SceneHold%20launches%20on%20Chrome.%20Free%20launch%20only.">Open email app <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><p>No email app? Write to iamraviraj0804@gmail.com with the subject “SceneHold free launch notification”.</p><small>Your request goes to Ravi only after you send the email. You can reply to cancel.</small></dialog>
+<footer><div class="wrap foot">
+<div><a href="./" aria-label="SceneHold home"><img src="./public/brand/scenehold-logo.svg" width="158" height="32" alt="SceneHold"></a><p>Playback, on your terms.</p></div>
+<div><strong>Product</strong><a href="./#features">Features</a><a href="./#how-it-works">How it works</a><a href="./#faq">FAQ</a></div>
+<div><strong>Resources</strong><a href="./support.html">Support</a><a href="mailto:iamraviraj0804@gmail.com?subject=SceneHold%20feedback">Feedback</a><a href="mailto:iamraviraj0804@gmail.com">Contact</a></div>
+<div><strong>Legal</strong><a href="./privacy.html">Privacy policy</a><a href="./terms.html">Terms of use</a><a href="./refunds.html">Refund policy</a></div>
+<div><strong>Connect</strong><a href="./#about">Ravi Raj</a><a href="https://github.com/RaviRajLabs/scenehold">GitHub ↗</a><a href="./#support">Support SceneHold</a></div>
+</div><div class="wrap fine">© 2026 Ravi Raj. SceneHold is an independent extension and is not affiliated with YouTube or Google.</div></footer>
+</body></html>
